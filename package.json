@@ -1,0 +1,25 @@
+{
+  "name": "trustops-console",
+  "version": "2.0.0",
+  "description": "TrustOps Console — modular internal workflow platform for privacy, vendor risk, security, AI governance, and compliance case management",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "keywords": [
+    "trustops", "compliance", "privacy", "GDPR", "CCPA", "DPDPA",
+    "vendor-risk", "ai-governance", "workflow", "case-management",
+    "audit-trail", "SLA", "grc", "internal-tools"
+  ],
+  "author": "Portfolio Project",
+  "license": "MIT",
+  "dependencies": {
+    "sql.js": "^1.12.0",
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3"
+  }
+}

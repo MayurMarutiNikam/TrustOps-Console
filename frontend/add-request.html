@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Case – TrustOps Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+
+  <main class="main-content">
+
+    <header class="page-header">
+      <h1 class="page-title">New Case</h1>
+      <div class="header-actions">
+        <a href="requests.html" class="btn btn-secondary btn-sm">← Back to Cases</a>
+      </div>
+    </header>
+
+    <div class="page-body">
+
+      <!-- Info banner -->
+      <div class="alert alert-info" style="margin-bottom: 20px;">
+        <span class="alert-icon">ℹ️</span>
+        <div>
+          Select a <strong>module</strong> to load the appropriate case type and framework options.
+          The <strong>Case ID</strong> is auto-generated based on the module selected.
+          SLA due date is calculated automatically but can be overridden.
+        </div>
+      </div>
+
+      <!-- Success message -->
+      <div class="alert alert-success" id="success-msg" style="display:none;">
+        <span class="alert-icon">✅</span>
+        <div id="success-text">Case created successfully.</div>
+      </div>
+
+      <!-- Error message -->
+      <div class="alert alert-overdue" id="error-msg" style="display:none;">
+        <span class="alert-icon">❌</span>
+        <div id="error-text">An error occurred.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Case Details</div>
+            <div class="card-subtitle">Fields marked <span style="color:var(--red-600);">*</span> are required</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="add-request-form" novalidate>
+
+            <!-- ── Section: Module Selection ─────────────────────────────── -->
+            <div class="form-section">
+              <div class="form-section-title">Module</div>
+              <div class="form-grid">
+
+                <div class="form-group">
+                  <label class="form-label" for="module-type">
+                    Workflow Module <span class="required">*</span>
+                  </label>
+                  <select id="module-type" class="form-select" required>
+                    <option value="Privacy Rights">🔒 Privacy Rights (DSAR)</option>
+                    <option value="Vendor Risk Review">🔍 Vendor Risk Review</option>
+                    <option value="Policy Exception">📋 Policy Exception</option>
+                    <option value="Security Incident">🛡️ Security Incident</option>
+                    <option value="AI Governance">🤖 AI Governance</option>
+                    <option value="Compliance Case">⚖️ Compliance Case</option>
+                  </select>
+                  <span class="form-hint" id="module-hint">
+                    Determines the case type options, framework, and SLA window
+                  </span>
+                </div>
+
+                <!-- Auto-generated Case ID -->
+                <div class="form-group">
+                  <label class="form-label" for="request-id">
+                    Case ID
+                    <span style="font-size:11px; font-weight:400; color:var(--gray-400); margin-left:6px;">Auto-generated</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="request-id"
+                    class="form-input readonly"
+                    readonly
+                    value="Generating…"
+                  >
+                  <span class="form-hint">Unique identifier for this case</span>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- ── Section: Subject / Requestor ─────────────────────────── -->
+            <div class="form-section">
+              <div class="form-section-title" id="subject-section-title">Subject / Requestor</div>
+              <div class="form-grid">
+
+                <div class="form-group">
+                  <label class="form-label" for="user-name">
+                    <span id="user-name-label">Full Name</span> <span class="required">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="user-name"
+                    class="form-input"
+                    placeholder="e.g. Jane Smith"
+                    required
+                    maxlength="120"
+                  >
+                  <div class="form-error" id="user-name-error">This field is required.</div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="email">
+                    Email Address <span class="required">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    class="form-input"
+                    placeholder="e.g. contact@example.com"
+                    required
+                    maxlength="200"
+                  >
+                  <div class="form-error" id="email-error">Please enter a valid email address.</div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- ── Section: Case Classification ─────────────────────────── -->
+            <div class="form-section">
+              <div class="form-section-title">Case Classification</div>
+              <div class="form-grid">
+
+                <div class="form-group">
+                  <label class="form-label" for="request-type">
+                    Case Type <span class="required">*</span>
+                  </label>
+                  <select id="request-type" class="form-select" required>
+                    <!-- Populated dynamically by add-request.js on module change -->
+                    <option value="">Select type…</option>
+                  </select>
+                  <div class="form-error" id="request-type-error">Please select a case type.</div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="region">
+                    <span id="region-label">Framework / Regulation</span> <span class="required">*</span>
+                  </label>
+                  <select id="region" class="form-select" required>
+                    <!-- Populated dynamically by add-request.js on module change -->
+                    <option value="">Select framework…</option>
+                  </select>
+                  <div class="form-error" id="region-error">Please select a framework.</div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="priority">Priority <span class="required">*</span></label>
+                  <select id="priority" class="form-select" required>
+                    <option value="Medium">Medium (default)</option>
+                    <option value="Low">Low</option>
+                    <option value="High">High</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="status">Initial Status</label>
+                  <select id="status" class="form-select">
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="assigned-to">Assigned To</label>
+                  <input
+                    type="text"
+                    id="assigned-to"
+                    class="form-input"
+                    placeholder="e.g. Sarah Chen"
+                    maxlength="100"
+                  >
+                  <span class="form-hint">Team member responsible for this case</span>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- ── Section: Dates & SLA ───────────────────────────────────── -->
+            <div class="form-section">
+              <div class="form-section-title">Dates &amp; SLA</div>
+              <div class="form-grid">
+
+                <div class="form-group">
+                  <label class="form-label" for="date-received">
+                    Date Received <span class="required">*</span>
+                  </label>
+                  <input type="date" id="date-received" class="form-input" required>
+                  <span class="form-hint" id="sla-hint">Select a module and date to auto-calculate the due date</span>
+                  <div class="form-error" id="date-received-error">Date received is required.</div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="due-date">
+                    Due Date <span class="required">*</span>
+                    <span style="font-size:11px; font-weight:400; color:var(--gray-400); margin-left:4px;">Auto-calculated</span>
+                  </label>
+                  <input type="date" id="due-date" class="form-input" required>
+                  <span class="form-hint">Based on module SLA; override if needed</span>
+                  <div class="form-error" id="due-date-error">Due date must be after date received.</div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- ── Section: Notes & Privacy-specific ─────────────────────── -->
+            <div class="form-section">
+              <div class="form-section-title">Notes &amp; Additional Details</div>
+              <div class="form-grid">
+
+                <!-- Consent section: shown only for Privacy Rights module -->
+                <div class="form-group" id="consent-section">
+                  <label class="form-label" for="consent-tracked">Consent Tracking</label>
+                  <select id="consent-tracked" class="form-select">
+                    <option value="Not Applicable">Not Applicable</option>
+                    <option value="Pending verification">Pending verification</option>
+                    <option value="Yes – consent confirmed">Yes – consent confirmed</option>
+                    <option value="No – consent withdrawn">No – consent withdrawn</option>
+                    <option value="No – deletion request">No – deletion request</option>
+                    <option value="No – opting out of data sale">No – opting out of data sale</option>
+                  </select>
+                  <span class="form-hint">Record consent status for this Privacy Rights case</span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label class="form-label" for="notes">Notes / Case Details</label>
+                  <textarea
+                    id="notes"
+                    class="form-textarea"
+                    placeholder="Describe the case details, context, verification steps, or any relevant notes…"
+                    maxlength="2000"
+                    style="min-height:120px;"
+                  ></textarea>
+                  <span class="form-hint"><span id="notes-count">0</span> / 2000 characters</span>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- ── Form actions ──────────────────────────────────────────── -->
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submit-btn">
+                ➕ Create Case
+              </button>
+              <button type="button" class="btn btn-secondary" id="reset-btn">
+                ↺ Reset Form
+              </button>
+              <a href="requests.html" class="btn btn-secondary">Cancel</a>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+    </div><!-- /page-body -->
+  </main>
+
+  <script src="js/auth-guard.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/add-request.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In – TrustOps Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body { margin: 0; }
+    .login-body { min-height: 100vh; display: flex; }
+    .float-icon {
+      position: absolute; opacity: 0.06; font-size: 80px;
+      animation: floatAnim 8s ease-in-out infinite; z-index: 0;
+    }
+    .float-icon:nth-child(1) { top: 10%; left: 20%; animation-delay: 0s; }
+    .float-icon:nth-child(2) { top: 55%; left: 60%; animation-delay: 2s; }
+    .float-icon:nth-child(3) { top: 80%; left: 10%; animation-delay: 4s; font-size: 60px; }
+    @keyframes floatAnim {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-16px); }
+    }
+    .form-input-icon { position: relative; }
+    .form-input-icon .icon {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      font-size: 14px; color: var(--gray-400); pointer-events: none;
+    }
+    .form-input-icon .form-input { padding-left: 36px; }
+    .login-submit { width: 100%; padding: 11px; font-size: 14.5px; margin-top: 8px; justify-content: center; }
+  </style>
+</head>
+<body class="login-body">
+
+  <!-- LEFT PANEL – Branding & product context -->
+  <div class="login-panel-left">
+    <span class="float-icon">🛡️</span>
+    <span class="float-icon">📋</span>
+    <span class="float-icon">⚖️</span>
+
+    <div class="login-brand">
+      <div class="login-brand-icon">🛡️</div>
+      <div>
+        <div class="login-brand-name">TrustOps</div>
+        <div class="login-brand-sub">Console</div>
+      </div>
+    </div>
+
+    <div class="login-tagline">
+      <h2>Trust &amp; Risk<br>Operations Console</h2>
+      <p>
+        A modular internal workflow platform for managing sensitive operational
+        cases across privacy, vendor risk, security, compliance, and AI governance.
+        Full audit trail. SLA enforcement. Multi-framework support.
+      </p>
+
+      <div class="login-regs" style="margin-top:28px;">
+        <span class="login-reg-badge">Privacy Rights</span>
+        <span class="login-reg-badge">Vendor Risk</span>
+        <span class="login-reg-badge">AI Governance</span>
+        <span class="login-reg-badge">Security</span>
+      </div>
+
+      <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08);">
+        <div style="font-size: 11px; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">Platform Capabilities</div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="display:flex; align-items:center; gap:8px; color:rgba(255,255,255,0.6); font-size:13px;">
+            <span>✓</span> Multi-module case management
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; color:rgba(255,255,255,0.6); font-size:13px;">
+            <span>✓</span> SLA tracking &amp; overdue alerts
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; color:rgba(255,255,255,0.6); font-size:13px;">
+            <span>✓</span> Immutable audit trail
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; color:rgba(255,255,255,0.6); font-size:13px;">
+            <span>✓</span> Cross-framework coverage (GDPR · CCPA · ISO 27001 · EU AI Act)
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL – Login form -->
+  <div class="login-panel-right">
+    <div class="login-form-card">
+      <div class="login-form-title">Welcome back</div>
+      <div class="login-form-sub">Sign in to your operations console</div>
+
+      <div class="login-error" id="login-error" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label class="form-label" for="username">Username</label>
+          <div class="form-input-icon">
+            <span class="icon">👤</span>
+            <input type="text" id="username" class="form-input"
+              placeholder="Enter your username"
+              autocomplete="username" autocapitalize="none" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 24px;">
+          <label class="form-label" for="password">Password</label>
+          <div class="form-input-icon">
+            <span class="icon">🔑</span>
+            <input type="password" id="password" class="form-input"
+              placeholder="Enter your password"
+              autocomplete="current-password" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary login-submit" id="submit-btn">
+          Sign In
+        </button>
+      </form>
+
+      <div class="login-demo-hint">
+        <strong>Demo credentials</strong><br>
+        Username: <strong>admin</strong> &nbsp;|&nbsp; Password: <strong>admin123</strong>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (localStorage.getItem('trustops_token')) {
+      window.location.replace('dashboard.html');
+    }
+
+    const form      = document.getElementById('login-form');
+    const errorEl   = document.getElementById('login-error');
+    const submitBtn = document.getElementById('submit-btn');
+
+    function showError(msg) { errorEl.textContent = msg; errorEl.classList.add('visible'); }
+    function clearError()   { errorEl.textContent = ''; errorEl.classList.remove('visible'); }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearError();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!username || !password) { showError('Please enter both username and password.'); return; }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Signing in…';
+
+      try {
+        const res  = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+
+        if (!res.ok) { showError(data.error || 'Login failed. Please check your credentials.'); return; }
+
+        localStorage.setItem('trustops_token',     data.token);
+        localStorage.setItem('trustops_user',      data.user.username);
+        localStorage.setItem('trustops_user_data', JSON.stringify(data.user));
+
+        const redirect = sessionStorage.getItem('trustops_redirect');
+        sessionStorage.removeItem('trustops_redirect');
+        window.location.replace(redirect || 'dashboard.html');
+
+      } catch {
+        showError('Could not connect to server. Make sure the app is running (npm start).');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Sign In';
+      }
+    });
+
+    document.querySelectorAll('.form-input').forEach(el => el.addEventListener('input', clearError));
+  </script>
+</body>
+</html>

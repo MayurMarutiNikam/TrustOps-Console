@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# SQLite database file (rebuilt from seed data on first startup)
+database/trustops.db
+database/trustops.db-shm
+database/trustops.db-wal
+
+# Environment variables
+.env
+
+# OS artifacts
+.DS_Store
+
+# Logs
+*.log
+
+# Any local database files
+*.db

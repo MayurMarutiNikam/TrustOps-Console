@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Cases – TrustOps Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+
+  <main class="main-content">
+
+    <header class="page-header">
+      <h1 class="page-title">All Cases <span id="case-count-header"></span></h1>
+      <div class="header-actions">
+        <a href="add-request.html" class="btn btn-primary btn-sm">➕ New Case</a>
+      </div>
+    </header>
+
+    <div class="page-body">
+
+      <!-- Active module filter indicator -->
+      <div id="module-filter-banner" style="display:none; margin-bottom:12px;">
+        <div class="alert alert-info" style="padding:8px 14px;">
+          <span class="alert-icon" style="font-size:14px;">🔍</span>
+          <div style="font-size:13px;">
+            Filtering by module: <strong id="active-module-label"></strong>
+            <a href="requests.html" style="margin-left:12px; color:var(--navy-600); font-size:12px;">✕ Show all modules</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & filter toolbar -->
+      <div class="toolbar">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="search-input" class="search-input"
+            placeholder="Search by name, ID, type, assignee…" autocomplete="off">
+        </div>
+
+        <!-- Module filter (Phase 2) -->
+        <select id="filter-module" class="filter-select" aria-label="Filter by module">
+          <option value="">All Modules</option>
+          <option value="Privacy Rights">🔒 Privacy Rights</option>
+          <option value="Vendor Risk Review">🔍 Vendor Risk Review</option>
+          <option value="Policy Exception">📋 Policy Exception</option>
+          <option value="Security Incident">🛡️ Security Incident</option>
+          <option value="AI Governance">🤖 AI Governance</option>
+          <option value="Compliance Case">⚖️ Compliance Case</option>
+        </select>
+
+        <select id="filter-status" class="filter-select" aria-label="Filter by status">
+          <option value="">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+          <option value="Overdue">Overdue</option>
+        </select>
+
+        <select id="filter-region" class="filter-select" aria-label="Filter by framework">
+          <option value="">All Frameworks</option>
+          <optgroup label="Privacy Regulations">
+            <option value="GDPR">GDPR</option>
+            <option value="CCPA">CCPA</option>
+            <option value="DPDPA">DPDPA</option>
+          </optgroup>
+          <optgroup label="Security / Risk">
+            <option value="ISO 27001">ISO 27001</option>
+            <option value="SOC 2">SOC 2</option>
+            <option value="NIST">NIST</option>
+          </optgroup>
+          <optgroup label="AI / Emerging">
+            <option value="EU AI Act">EU AI Act</option>
+            <option value="NIST AI RMF">NIST AI RMF</option>
+          </optgroup>
+          <optgroup label="Other">
+            <option value="Internal">Internal</option>
+          </optgroup>
+        </select>
+
+        <div class="toolbar-right">
+          <span class="result-count" id="result-count"></span>
+          <button id="reset-filters" class="btn btn-secondary btn-sm" style="display:none;">
+            ✕ Clear filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Data table -->
+      <div class="table-container">
+        <table class="data-table" id="requests-table" aria-label="All Cases">
+          <thead>
+            <tr>
+              <th data-col="request_id" class="sortable">
+                Case ID <span class="sort-icon"></span>
+              </th>
+              <th data-col="user_name" class="sortable">
+                Subject / Entity <span class="sort-icon"></span>
+              </th>
+              <th data-col="module_type" class="sortable col-hide-mobile">
+                Module <span class="sort-icon"></span>
+              </th>
+              <th data-col="request_type" class="sortable col-hide-mobile">
+                Case Type <span class="sort-icon"></span>
+              </th>
+              <th data-col="region" class="sortable col-hide-mobile">
+                Framework <span class="sort-icon"></span>
+              </th>
+              <th data-col="status" class="sortable">
+                Status <span class="sort-icon"></span>
+              </th>
+              <th data-col="priority" class="sortable col-hide-mobile">
+                Priority <span class="sort-icon"></span>
+              </th>
+              <th data-col="due_date" class="sortable">
+                SLA / Due Date <span class="sort-icon"></span>
+              </th>
+              <th class="col-hide-mobile">Assigned To</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="requests-tbody">
+            <tr class="loading-row">
+              <td colspan="10"><span class="spinner"></span> Loading cases…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div><!-- /page-body -->
+  </main>
+
+  <!-- Delete confirmation modal -->
+  <div id="delete-modal" style="
+    display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45);
+    z-index:1000; align-items:center; justify-content:center;">
+    <div style="
+      background:var(--white); border-radius:12px; padding:28px 32px;
+      max-width:420px; width:90%; box-shadow:0 20px 40px rgba(0,0,0,0.2);">
+      <h3 style="font-size:18px; margin-bottom:8px; color:var(--gray-900);">Delete Case</h3>
+      <p style="color:var(--gray-600); font-size:13.5px; margin-bottom:20px;" id="delete-modal-text">
+        Are you sure you want to delete this case?
+      </p>
+      <p style="color:var(--gray-400); font-size:12px; margin-bottom:20px;">
+        ⚠️ This action is permanent. The audit log entry will be preserved.
+      </p>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button id="delete-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="delete-confirm" class="btn btn-danger">Delete Case</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth-guard.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/requests.js"></script>
+</body>
+</html>

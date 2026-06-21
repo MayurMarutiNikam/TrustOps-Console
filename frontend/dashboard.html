@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – TrustOps Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+
+  <main class="main-content">
+
+    <header class="page-header">
+      <h1 class="page-title">Dashboard <span>Overview</span></h1>
+      <div class="header-actions">
+        <span class="header-date" id="current-date"></span>
+        <a href="add-request.html" class="btn btn-primary btn-sm">➕ New Case</a>
+      </div>
+    </header>
+
+    <div class="page-body">
+
+      <!-- Overdue alert banner -->
+      <div class="alert alert-overdue" id="overdue-alert" style="display:none;">
+        <span class="alert-icon">🚨</span>
+        <div>
+          <strong id="overdue-alert-text">Overdue cases require immediate attention.</strong>
+          <span style="font-size:12px; margin-left:8px;">
+            <a href="requests.html?status=Overdue" style="color:inherit; text-decoration:underline;">View all overdue →</a>
+          </span>
+        </div>
+      </div>
+
+      <!-- Upcoming SLA warning -->
+      <div class="alert alert-warning" id="upcoming-alert" style="display:none;">
+        <span class="alert-icon">⏰</span>
+        <div>
+          <strong id="upcoming-alert-text">Cases approaching their SLA deadline.</strong>
+          <span style="font-size:12px; margin-left:8px;">
+            <a href="requests.html" style="color:inherit; text-decoration:underline;">Review all →</a>
+          </span>
+        </div>
+      </div>
+
+      <!-- Headline stat cards -->
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card"><div class="stat-label">Loading…</div></div>
+        <div class="stat-card"></div>
+        <div class="stat-card"></div>
+        <div class="stat-card"></div>
+      </div>
+
+      <!-- Module breakdown -->
+      <div class="card mb-24" id="module-breakdown-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Cases by Module</div>
+            <div class="card-subtitle">Active workflow modules across the platform</div>
+          </div>
+          <a href="requests.html" class="btn btn-secondary btn-sm">View all cases →</a>
+        </div>
+        <div class="card-body">
+          <div id="module-breakdown" class="module-breakdown-grid">
+            <div style="color:var(--gray-400);font-size:13px;">Loading…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle row: type breakdown + framework breakdown -->
+      <div class="two-col-layout mb-24">
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Cases by Type</div>
+              <div class="card-subtitle">Distribution across all case subtypes</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-bar-group" id="type-chart">
+              <div style="color:var(--gray-400);font-size:13px;">Loading…</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Cases by Framework</div>
+              <div class="card-subtitle">Active regulations &amp; standards</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-bar-group" id="region-chart">
+              <div style="color:var(--gray-400);font-size:13px;">Loading…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom row: recent cases + overdue detail -->
+      <div class="two-col-layout">
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Recent Cases</div>
+              <div class="card-subtitle">Last 5 submitted</div>
+            </div>
+            <a href="requests.html" class="btn btn-secondary btn-sm">View all →</a>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="recent-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Subject / Entity</th>
+                  <th>Module</th>
+                  <th>Status</th>
+                  <th>SLA</th>
+                </tr>
+              </thead>
+              <tbody id="recent-tbody">
+                <tr class="loading-row"><td colspan="5"><span class="spinner"></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">⚠️ Overdue Cases</div>
+              <div class="card-subtitle">Requires immediate attention</div>
+            </div>
+          </div>
+          <div class="card-body" id="overdue-panel">
+            <div style="color:var(--gray-400);font-size:13px;">Loading…</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div><!-- /page-body -->
+  </main>
+
+  <script src="js/auth-guard.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

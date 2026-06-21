@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Detail – TrustOps Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Edit mode toggle */
+    .edit-fields { display: none; }
+    .view-fields  { display: block; }
+    body.edit-mode .edit-fields { display: block; }
+    body.edit-mode .view-fields { display: none; }
+    body.edit-mode .edit-toggle-btn { display: none; }
+    body.edit-mode .save-btn,
+    body.edit-mode .cancel-btn { display: inline-flex; }
+    .save-btn, .cancel-btn { display: none; }
+  </style>
+</head>
+<body>
+
+  <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+
+  <main class="main-content">
+
+    <!-- Page header (populated by JS once request is loaded) -->
+    <header class="page-header">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <a href="requests.html" style="color:var(--gray-400); font-size:13px;">← All Cases</a>
+        <span style="color:var(--gray-300);">/</span>
+        <h1 class="page-title" id="page-title">Loading…</h1>
+      </div>
+      <div class="header-actions" id="header-actions">
+        <!-- Buttons injected by JS -->
+      </div>
+    </header>
+
+    <div class="page-body" id="page-body">
+      <!-- Content injected by JS -->
+      <div style="text-align:center; padding:64px; color:var(--gray-400);">
+        <span class="spinner"></span><br><br>Loading case details…
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/auth-guard.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/request-detail.js"></script>
+</body>
+</html>
